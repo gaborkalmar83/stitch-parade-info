@@ -74,7 +74,7 @@ INDEX = f"""<!doctype html>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>{CSS}{EXTRA_CSS}</style>
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"VideoGame","name":"Stitch Parade","operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Puzzle","description":"A cozy cross-stitch puzzle game: tap thread spools onto a conveyor belt and stitch pictures.","url":"{BASE}/","installUrl":"{PLAY}","offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"publisher":{{"@type":"Organization","name":"Kalmarium Services"}}}}
+{{"@context":"https://schema.org","@type":"VideoGame","@id":"{BASE}/#app","name":"Stitch Parade","operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Puzzle","description":"A cozy cross-stitch puzzle game: tap thread spools onto a conveyor belt and stitch pictures.","url":"{BASE}/","installUrl":"{PLAY}","offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"publisher":{{"@type":"Organization","@id":"https://apps.kalmarium.com/#org","name":"Kalmarium Services","url":"https://apps.kalmarium.com/"}}}}
 </script>
 <script type="application/ld+json">{faq_json()}</script>
 <script defer src="https://overwatch.kalmarium.com/h.js" data-app="stitch-parade"></script>
@@ -83,6 +83,7 @@ INDEX = f"""<!doctype html>
 <main>
 <header class="hero">
 <h1>Stitch <span>Parade</span></h1>
+<p class="byline"><a href="https://apps.kalmarium.com/?utm_source=stitch-parade&amp;utm_medium=byline">By Kalmarium Services</a></p>
 <p>A cozy cross-stitch puzzle game for Android. Tap thread spools onto a conveyor belt and watch a picture appear, one stitch at a time.</p>
 {badge()}
 </header>
@@ -112,7 +113,7 @@ INDEX = f"""<!doctype html>
 
 <footer>
 <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="delete-data.html">Delete your data</a> &middot; <a href="mailto:kalmariumservices@gmail.com">kalmariumservices@gmail.com</a><br>
-More from Kalmarium: <a href="https://apps.kalmarium.com">apps.kalmarium.com</a><br>
+More from Kalmarium: <a href="https://apps.kalmarium.com/?utm_source=stitch-parade&amp;utm_medium=footer">All Kalmarium apps</a><br>
 Art in the game and on this page is AI-generated. &copy; 2026 Kalmarium Services B.V.
 </footer>
 </main>
