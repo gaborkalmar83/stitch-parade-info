@@ -124,7 +124,14 @@ Art in the game and on this page is AI-generated. &copy; 2026 Kalmarium Services
 NOT_FOUND = PRIVACY.replace('Privacy Policy - Stitch Parade', 'Page not found - Stitch Parade')
 
 
+# promo video
+PROMO = '<!-- promo-video --><section class="promo-video" itemscope itemtype="https://schema.org/VideoObject" style="max-width:46rem;margin:2rem auto;padding:0 1rem;box-sizing:border-box;min-width:0"><meta itemprop="name" content="Stitch Parade: Cozy cross-stitch puzzles"><meta itemprop="description" content="Stitch Parade is a cozy puzzle about thread and tiny crosses. A conveyor belt runs around a blank piece of cloth. Tap a spool and it rides the belt, sewing one cross every time it passes a stitch of its own colour. Choose which spool goes next and keep the waiting row from overflowing, because a full row loses the level. Pictures grow from small 8 by 8 designs to big 20 by 20 art, and every finished piece is kept in your gallery. A daily stitch gives everyone the same puzzle, and photo puzzles turn one of your own pictures into a level on your device. The pictures are AI-made and turned into patterns by us."><meta itemprop="thumbnailUrl" content="https://stitchparade.kalmarium.com/promo.webp"><meta itemprop="contentUrl" content="https://stitchparade.kalmarium.com/promo.mp4"><meta itemprop="uploadDate" content="2027-01-01T12:00:00+01:00"><meta itemprop="duration" content="PT26S"><h2>Watch the video</h2><video controls playsinline preload="none" poster="promo.webp" width="1280" height="720" aria-label="Stitch Parade: Cozy cross-stitch puzzles" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000"><source src="promo.mp4" type="video/mp4"></video></section><!-- /promo-video -->\n'
+PROMO_BEFORE = '<section aria-label="Screenshots"'
+
+
 def write(name, text):
+    if name == "index.html" and PROMO not in text:
+        text = text.replace(PROMO_BEFORE, PROMO + PROMO_BEFORE, 1)
     with open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
 
