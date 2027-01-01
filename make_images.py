@@ -27,7 +27,7 @@ def main():
     canvas = Image.new('RGB', (1200, 630), (245, 236, 218))
     canvas.paste(og, (0, 22))
     save_jpg(canvas, os.path.join(HERE, 'og-image.jpg'), 150 * 1024)
-    ic = Image.open('C:/dev/stitch-parade/store/icon-2027/icon-512.png').convert('RGBA')
+    ic = Image.open(f'{SRC}/icon-512.png').convert('RGBA')
     ic.resize((48, 48), Image.LANCZOS).save(os.path.join(HERE, 'favicon.png'))
     bgc = Image.new('RGB', (180, 180), (245, 236, 218))
     ic180 = ic.resize((180, 180), Image.LANCZOS)
